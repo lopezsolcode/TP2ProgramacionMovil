@@ -1,0 +1,48 @@
+﻿@page "/login"
+@inject NavigationManager nav;
+
+<h3>Página de Login</h3>
+
+@if (mensajeError.Length > 0)
+{
+<span>@mensajeError</span>
+}
+else
+{
+<EditForm Model="login" OnValidSubmit="ValidarDatos">
+
+    <DataAnnotationsValidator></DataAnnotationsValidator>
+    <ValidationSummary></ValidationSummary>
+
+    <div class="mb-3">
+        <label class="form-control" for="usuario">Ingrese su nombre de usuario: </label>
+        <InputText class="form-control" @bind-Value="login.usuario" id="usuario"/>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-control" for="password">Ingrese su contraseña: </label>
+        <InputText class="form-control" @bind-Value="login.password" type="password" id="password" />
+    </div>
+
+
+    <button class="btn btn-primary" type="submit">Ingresar</button>
+</EditForm>
+    
+}
+
+@code {
+
+    public LoginClase login { get; set; } = new LoginClase();
+    private string mensajeError = string.Empty;
+    private void ValidarDatos ()
+    {
+        if (login.usuario=="alumno" && login.password=="1234")
+        {
+            nav.NavigateTo("/");
+        }
+        else
+        {
+            mensajeError = "Datos no válidos.";    
+        }
+    }
+}

@@ -1,0 +1,20 @@
+﻿
+        <tr>
+            <th scope="row">@persona.Id</th>
+            <td>@persona.NombreCompleto</td>
+            <td>@persona.FechaNacimiento</td>
+            <td>@persona.Domicilio</td>
+            <td>@persona.Email</td>
+            <td>
+                <img src="@persona.RutaImagen"
+                alt="Imagen de @persona.NombreCompleto"
+                style="width:100px;height:100px;object-fit:cover;border-radius:10px;" />
+            </td>
+        </tr>
+
+
+@code {
+    [Parameter]
+    public Persona persona { get; set; }
+
+}
